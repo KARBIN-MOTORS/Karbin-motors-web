@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ProductGallery } from "@/modules/products/components/ProductGallery";
+import { PRODUCTS_PAGE_SIZE } from "@/modules/products/constants/products.const";
 import { getCategories } from "@/modules/products/services/categories.service";
+import { getProductsPage } from "@/modules/products/services/products.server";
 import { SITE_NAME } from "@/modules/shared/constants/site.const";
 
 export const metadata: Metadata = {
@@ -45,7 +47,11 @@ export default async function ProductosPage({
 }: ProductosPageProps) {
 	const { category } = await searchParams;
 	const initialCategory = Array.isArray(category) ? category[0] : category;
-	const categories = await getCategories();
+	const categorySlug = initialCategory ?? "all";
+	const [categories, initialData] = await Promise.all([
+		getCategories(),
+		getProductsPage({ categorySlug, first: PRODUCTS_PAGE_SIZE }),
+	]);
 
 	return (
 		<div className="min-h-screen">
@@ -69,7 +75,8 @@ export default async function ProductosPage({
 				<div className="mx-auto w-full max-w-370">
 					<ProductGallery
 						categories={categories}
-						initialCategory={initialCategory ?? "all"}
+						initialCategory={categorySlug}
+						initialData={initialData}
 					/>
 				</div>
 			</section>

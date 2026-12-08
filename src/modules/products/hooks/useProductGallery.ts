@@ -1,17 +1,19 @@
 import { type FormEvent, useId, useMemo, useState } from "react";
 import type { Category } from "@/modules/shared/entities/category.entity";
+import { PRODUCTS_PAGE_SIZE } from "../constants/products.const";
+import type { GetProductsResponse } from "../interfaces/products.interface";
 import { useGetAllProducts } from "./useGetAllProducts";
-
-const ITEMS_PER_PAGE = 12;
 
 type UseProductGalleryParams = {
   categories: Category[];
   initialCategory?: string;
+  initialData?: GetProductsResponse;
 };
 
 export function useProductGallery({
   categories: tinaCategories,
   initialCategory = "all",
+  initialData,
 }: UseProductGalleryParams) {
   const searchInputId = useId();
   const [inputValue, setInputValue] = useState("");
@@ -32,9 +34,10 @@ export function useProductGallery({
     nextPage,
     previousPage,
   } = useGetAllProducts({
-    first: ITEMS_PER_PAGE,
+    first: PRODUCTS_PAGE_SIZE,
     categorySlug: activeCategory,
     search: searchQuery,
+    initialData,
   });
 
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {

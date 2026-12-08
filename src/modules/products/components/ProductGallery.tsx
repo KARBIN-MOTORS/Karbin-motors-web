@@ -2,20 +2,24 @@
 
 import { Button } from "@/modules/shared/components/Button/Button";
 import { ProductCard } from "@/modules/shared/components/ProductCard";
+import { PRODUCT_GALLERY_IMAGE_SIZES } from "@/modules/shared/constants/imageSizes.const";
 import type { Category } from "@/modules/shared/entities/category.entity";
 import { SearchIcon } from "@/modules/shared/icons/SearchIcon";
 import { useProductGallery } from "../hooks/useProductGallery";
+import type { GetProductsResponse } from "../interfaces/products.interface";
 import { getCategoryName } from "../utils/getCategoryName.util";
 import ProductListSkeleton from "./ProductListSkeleton";
 
 type ProductGalleryProps = {
   categories: Category[];
   initialCategory?: string;
+  initialData?: GetProductsResponse;
 };
 
 export function ProductGallery({
   categories: tinaCategories,
   initialCategory = "all",
+  initialData,
 }: ProductGalleryProps) {
   const {
     searchInputId,
@@ -35,6 +39,7 @@ export function ProductGallery({
   } = useProductGallery({
     categories: tinaCategories,
     initialCategory,
+    initialData,
   });
 
   return (
@@ -96,7 +101,8 @@ export function ProductGallery({
                 imageSrc={product.image}
                 badge={product.badge}
                 brand={product.brand}
-                priority={index < 4}
+                sizes={PRODUCT_GALLERY_IMAGE_SIZES}
+                preload={index === 0}
               />
             </li>
           ))}

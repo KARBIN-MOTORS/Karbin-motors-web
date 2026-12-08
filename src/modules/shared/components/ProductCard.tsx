@@ -9,7 +9,10 @@ export type ProductCardProps = {
   oldPrice?: string;
   badge?: string;
   compact?: boolean;
-  priority?: boolean;
+  /** Precarga la imagen. Solo para la imagen que es el LCP real de la página. */
+  preload?: boolean;
+  /** Atributo sizes de la imagen según las columnas de la cuadrícula. */
+  sizes?: string;
   description?: string;
 };
 
@@ -26,7 +29,8 @@ export function ProductCard({
   category,
   badge,
   compact = false,
-  priority = false,
+  preload = false,
+  sizes,
   description,
 }: ProductCardProps) {
   const badgeLabel = badge ? (badgeLabels[badge] ?? badge) : undefined;
@@ -60,7 +64,8 @@ export function ProductCard({
           alt={name}
           width={360}
           height={260}
-          priority={priority}
+          sizes={sizes}
+          preload={preload}
           className="max-h-40 w-full object-contain drop-shadow-xl transition duration-300 group-hover:scale-105"
         />
       </div>
