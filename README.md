@@ -83,6 +83,19 @@ pnpm dev
 
 El sitio estará disponible en [http://localhost:3000](http://localhost:3000).
 
+### Google Analytics y consentimiento
+
+Para habilitar Google Analytics 4, define la variable pública
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` con el ID `G-...` de la propiedad. Si no está
+definida o no tiene formato válido, no se carga ningún script de Google. El
+banner guarda la elección de analítica en el almacenamiento local y GA4 solo
+se carga después de aceptar; los consentimientos publicitarios siguen
+denegados.
+
+```env
+NEXT_PUBLIC_GA_MEASUREMENT_ID=
+```
+
 ### Compilar para Producción
 
 Genera un build optimizado y estático listo para producción:

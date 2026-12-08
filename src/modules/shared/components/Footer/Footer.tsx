@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/modules/privacy/components/CookieSettingsButton";
 import { KarbinLogo } from "@/modules/shared/components/KarbinLogo/KarbinLogo";
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from "../../constants/footer.const";
 
@@ -58,6 +59,21 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-neutral-400">
         (c) 2026 Karbin Motors. Todos los derechos reservados.
+        <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <CookieSettingsButton />
+          <Link
+            className="font-semibold text-neutral-300 underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+            href="/politica-de-privacidad"
+          >
+            Política de privacidad
+          </Link>
+          <Link
+            className="font-semibold text-neutral-300 underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+            href="/politica-de-cookies"
+          >
+            Política de cookies
+          </Link>
+        </div>
       </div>
     </footer>
   );
