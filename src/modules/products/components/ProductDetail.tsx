@@ -329,11 +329,6 @@ export function ProductDetail({
                 .
               </p>
             </ProductAccordion>
-            <ProductAccordion title="Descripción">
-              <p className="pb-2 text-sm leading-6 text-neutral-600">
-                {shortDescription}
-              </p>
-            </ProductAccordion>
           </div>
         </div>
       </section>
