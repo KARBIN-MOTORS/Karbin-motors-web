@@ -1,7 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
+import { productSlug } from "@/modules/products/utils/normalize.util";
 
 export type ProductCardProps = {
   name: string;
+  slug: string;
   imageSrc: string;
   brand?: string;
   category?: string;
@@ -13,7 +16,7 @@ export type ProductCardProps = {
   preload?: boolean;
   /** Atributo sizes de la imagen según las columnas de la cuadrícula. */
   sizes?: string;
-  description?: string;
+  inStock?: boolean;
 };
 
 const badgeLabels: Record<string, string> = {
@@ -24,6 +27,7 @@ const badgeLabels: Record<string, string> = {
 
 export function ProductCard({
   name,
+  slug,
   imageSrc,
   brand,
   category,
@@ -31,7 +35,7 @@ export function ProductCard({
   compact = false,
   preload = false,
   sizes,
-  description,
+  inStock = true,
 }: ProductCardProps) {
   const badgeLabel = badge ? (badgeLabels[badge] ?? badge) : undefined;
   const quoteHref = `https://wa.me/51900438494?text=${encodeURIComponent(
@@ -52,41 +56,51 @@ export function ProductCard({
         </span>
       ) : null}
 
-      <div
-        className={
-          compact
-            ? "relative grid min-h-36 place-items-center"
-            : "relative grid min-h-48 place-items-center"
-        }
+      <Link
+        href={`/productos/${productSlug(slug)}`}
+        aria-label={`Ver ${name}`}
+        className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
       >
-        <Image
-          src={imageSrc}
-          alt={name}
-          width={360}
-          height={260}
-          sizes={sizes}
-          preload={preload}
-          className="max-h-40 w-full object-contain drop-shadow-xl transition duration-300 group-hover:scale-105"
-        />
-      </div>
+        <div
+          className={
+            compact
+              ? "relative grid min-h-36 place-items-center"
+              : "relative grid min-h-48 place-items-center"
+          }
+        >
+          <Image
+            src={imageSrc}
+            alt={`Imagen de ${name}`}
+            width={360}
+            height={260}
+            sizes={sizes}
+            preload={preload}
+            className="max-h-40 w-full object-contain drop-shadow-xl transition duration-300 group-hover:scale-105"
+          />
+        </div>
 
-      <h3 className="mt-3 line-clamp-2 text-sm font-black text-neutral-950">
-        {name}
-      </h3>
+        <h3 className="mt-3 line-clamp-2 text-sm font-black text-neutral-950">
+          {name}
+        </h3>
+      </Link>
       {brand ? (
         <p className="mt-1 text-xs font-semibold text-neutral-500">{brand}</p>
       ) : null}
 
-      <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700">
-        <span className="h-2 w-2 rounded-full bg-emerald-500" />
-        En stock
+      <p
+        className={`mt-2 flex items-center gap-1 text-xs font-bold ${inStock ? "text-emerald-700" : "text-neutral-600"}`}
+      >
+        <span
+          className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-500" : "bg-neutral-400"}`}
+        />
+        {inStock ? "En stock" : "Consultar disponibilidad"}
       </p>
 
       <a
         href={quoteHref}
         target="_blank"
         rel="noreferrer"
-        className="mt-4 inline-flex h-10 items-center justify-center rounded border border-neutral-200 text-xs font-black uppercase text-neutral-900 transition hover:border-red-600 hover:bg-red-600 hover:text-white"
+        className="mt-4 inline-flex h-10 items-center justify-center rounded border border-neutral-950 bg-neutral-950 text-xs font-black uppercase text-white transition hover:border-red-600 hover:bg-red-600 hover:text-white"
       >
         Cotizar
       </a>

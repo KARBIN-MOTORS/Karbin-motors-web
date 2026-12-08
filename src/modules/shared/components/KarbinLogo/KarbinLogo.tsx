@@ -25,11 +25,10 @@ export function KarbinLogo({ inverse = false }: LogoProps) {
     <Link
       href="/"
       className="flex items-center gap-2"
-      aria-label="Karbin Motors"
     >
       <Image
         src={logo.src}
-        alt="Karbin Motors"
+        alt=""
         width={logo.width}
         height={logo.height}
         loading={inverse ? "lazy" : "eager"}

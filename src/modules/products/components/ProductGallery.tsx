@@ -97,6 +97,7 @@ export function ProductGallery({
             <li key={product.id}>
               <ProductCard
                 name={product.title}
+                slug={product.slug}
                 category={getCategoryName(product.category)}
                 imageSrc={product.image}
                 badge={product.badge}

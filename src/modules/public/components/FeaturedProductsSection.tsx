@@ -2,7 +2,6 @@
 
 import ProductListSkeleton from "@/modules/products/components/ProductListSkeleton";
 import { useGetAllProducts } from "@/modules/products/hooks/useGetAllProducts";
-import { formatPrice } from "@/modules/products/utils/formatPrice.util";
 import { getCategoryName } from "@/modules/products/utils/getCategoryName.util";
 import { ProductCard } from "@/modules/shared/components/ProductCard";
 import { SectionTitle } from "@/modules/shared/components/SectionTitle";
@@ -26,6 +25,7 @@ export function FeaturedProductsSection() {
           <ProductCard
             key={product.id}
             name={product.title}
+            slug={product.slug}
             category={getCategoryName(product.category)}
             imageSrc={product.image}
             badge={product.badge}

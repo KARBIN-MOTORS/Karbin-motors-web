@@ -13,7 +13,10 @@ import { MobileMenu } from "./MobileMenu";
 export function Navbar() {
 	return (
 		<>
-			<div className="bg-black text-white">
+			<section
+				aria-label="Información de servicio y contacto"
+				className="bg-black text-white"
+			>
 				<div className="mx-auto flex min-h-10 max-w-370 items-center justify-between gap-4 px-5 py-2 text-[0.72rem] font-bold lg:px-12">
 					<div className="hidden min-w-0 items-center gap-8 lg:flex">
 						<span>Envíos a todo el Perú</span>
@@ -26,7 +29,7 @@ export function Navbar() {
 							href={WHATSAPP_HREF}
 							target="_blank"
 							rel="noreferrer"
-							aria-label="WhatsApp de Karbin Motors"
+							aria-label="WhatsApp de Karbin Motors: +51 900 438 494"
 						>
 							<WhatsAppIcon className="size-3.5" />
 							+51 900 438 494
@@ -51,7 +54,7 @@ export function Navbar() {
 						</a>
 					</div>
 				</div>
-			</div>
+			</section>
 
 			<header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur">
 				<div className="mx-auto flex h-20 max-w-370 items-center gap-8 px-5 lg:px-12">
