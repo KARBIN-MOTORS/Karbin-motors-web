@@ -9,6 +9,7 @@ export const localBusinessSchema = {
 	taxID: "20615669696",
 	url: SITE_URL,
 	telephone: "+51900438494",
+	email: "karbinmotors@gmail.com",
 	description:
 		"Empresa peruana dedicada a la venta de partes, piezas y accesorios para vehículos en Ate, Lima.",
 	address: {
@@ -18,10 +19,24 @@ export const localBusinessSchema = {
 		addressRegion: "Lima",
 		addressCountry: "PE",
 	},
-	openingHours: "Mo-Sa 08:00-18:00",
+	openingHoursSpecification: {
+		"@type": "OpeningHoursSpecification",
+		dayOfWeek: [
+			"https://schema.org/Monday",
+			"https://schema.org/Tuesday",
+			"https://schema.org/Wednesday",
+			"https://schema.org/Thursday",
+			"https://schema.org/Friday",
+			"https://schema.org/Saturday",
+		],
+		opens: "08:00",
+		closes: "18:00",
+	},
+	paymentAccepted: "Yape, Plin, transferencia bancaria, efectivo",
+	areaServed: {
+		"@type": "Country",
+		name: "Perú",
+	},
 	priceRange: "$$",
-	sameAs: [
-		"https://www.instagram.com/karbinmotors/",
-		FACEBOOK_HREF,
-	],
+	sameAs: ["https://www.instagram.com/karbinmotors/", FACEBOOK_HREF],
 };

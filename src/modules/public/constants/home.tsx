@@ -20,16 +20,23 @@ export const solutions = [
 ];
 
 export const trustItems = [
-  { Icon: TruckIcon, title: "Envíos a todo el Perú", text: "Rápido y seguro" },
+  {
+    Icon: TruckIcon,
+    title: "Envíos a todo el Perú",
+    text: "Rápido y seguro",
+    href: "/envios-y-entregas",
+  },
   {
     Icon: ShieldIcon,
     title: "Garantía asegurada",
     text: "Todos nuestros productos",
+    href: "/politicas-de-garantia",
   },
   {
     Icon: HeadsetIcon,
     title: "Soporte especializado",
     text: "Asesoría técnica",
+    href: "/nosotros#contacto",
   },
 ];
 
@@ -38,21 +45,25 @@ export const serviceCards = [
     Icon: TruckIcon,
     title: "Importación directa",
     text: "Repuestos originales y alternativos de calidad",
+    href: undefined,
   },
   {
     Icon: ToolIcon,
     title: "Stock Permanente",
     text: "Miles de productos listos para despacho",
+    href: undefined,
   },
   {
     Icon: ShieldIcon,
     title: "Garantía total",
     text: "Todos nuestros productos cuentan con garantía",
+    href: "/politicas-de-garantia",
   },
   {
     Icon: CheckIcon,
     title: "Precios Competitivos",
     text: "La mejor relación calidad y precio del mercado",
+    href: undefined,
   },
 ];
 

@@ -81,14 +81,6 @@ export function MobileMenu({ navLinks }: SiteMobileMenuProps) {
 									Repuestos y soporte especializado
 								</p>
 							</div>
-							<button
-								type="button"
-								onClick={closeMenu}
-								aria-label="Cerrar menú"
-								className="grid h-10 w-10 shrink-0 place-items-center rounded border border-neutral-200 text-neutral-950 transition hover:border-red-600 hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-red-600"
-							>
-								<CloseIcon className="h-5 w-5" />
-							</button>
 						</div>
 						<nav aria-label="Navegación móvil" className="grid gap-3">
 							{navLinks.map(([label, href]) => (

@@ -8,7 +8,11 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 		container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
 	).filter((element) => {
 		const style = window.getComputedStyle(element);
-		return style.display !== "none" && style.visibility !== "hidden";
+		return (
+			element.tabIndex >= 0 &&
+			style.display !== "none" &&
+			style.visibility !== "hidden"
+		);
 	});
 }
 
@@ -50,10 +54,7 @@ export const useMobileMenu = () => {
 	const panelRef = useRef<HTMLDivElement>(null);
 	const wasOpenRef = useRef(false);
 
-	const toggleMenu = useCallback(
-		() => setIsOpen((current) => !current),
-		[],
-	);
+	const toggleMenu = useCallback(() => setIsOpen((current) => !current), []);
 	const closeMenu = useCallback(() => setIsOpen(false), []);
 
 	useEffect(() => {
@@ -82,7 +83,9 @@ export const useMobileMenu = () => {
 				return;
 			}
 
-			const focusable = getFocusableElements(panelRef.current);
+			const focusable = getFocusableElements(
+				containerRef.current ?? panelRef.current,
+			);
 			if (focusable.length === 0) {
 				event.preventDefault();
 				panelRef.current.focus({ preventScroll: true });
@@ -92,17 +95,23 @@ export const useMobileMenu = () => {
 			const first = focusable[0];
 			const last = focusable[focusable.length - 1];
 			const active = document.activeElement;
+			const trigger = triggerRef.current;
+			const activeIndex = focusable.indexOf(active as HTMLElement);
 
 			if (event.shiftKey) {
-				if (
-					active === first ||
-					active === panelRef.current ||
-					!panelRef.current.contains(active)
-				) {
+				if (active === panelRef.current) {
+					event.preventDefault();
+					trigger?.focus();
+				} else if (active === first || activeIndex < 0) {
 					event.preventDefault();
 					last.focus();
 				}
-			} else if (active === last || !panelRef.current.contains(active)) {
+			} else if (active === panelRef.current) {
+				event.preventDefault();
+				(
+					focusable[focusable.indexOf(trigger as HTMLElement) + 1] ?? first
+				).focus();
+			} else if (active === last || activeIndex < 0) {
 				event.preventDefault();
 				first.focus();
 			}
