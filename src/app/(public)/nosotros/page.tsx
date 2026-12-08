@@ -7,20 +7,35 @@ import { AboutValues } from "@/modules/about/components/AboutValues";
 import { SITE_NAME } from "@/modules/shared/constants/site.const";
 
 export const metadata: Metadata = {
-	title: "Nosotros",
+	title: "Tienda de repuestos en Ate, Lima",
 	description:
-		"Conoce Karbin Motors S.A.C., empresa peruana dedicada a la venta de partes, piezas y accesorios para vehículos en Ate, Lima.",
+		"Conoce Karbin Motors, tienda de repuestos, partes y accesorios para vehículos en Ate, Lima, con atención presencial y por WhatsApp.",
 	alternates: {
 		canonical: "/nosotros",
 	},
 	openGraph: {
-		title: "Nosotros | Karbin Motors S.A.C.",
+		title: "Tienda de repuestos en Ate, Lima | Karbin Motors S.A.C.",
 		description:
-			"Empresa peruana dedicada a la venta de repuestos y accesorios para vehículos en Ate, Lima.",
+			"Venta de partes, accesorios y repuestos para vehículos con atención en Ate y por WhatsApp.",
 		url: "/nosotros",
 		siteName: SITE_NAME,
 		locale: "es_PE",
 		type: "website",
+		images: [
+			{
+				url: "/karbin/hero-karbin.webp",
+				width: 1536,
+				height: 1024,
+				alt: "Karbin Motors, tienda de repuestos en Ate, Lima",
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "Tienda de repuestos en Ate, Lima | Karbin Motors S.A.C.",
+		description:
+			"Venta de partes, accesorios y repuestos para vehículos con atención en Ate y por WhatsApp.",
+		images: ["/karbin/hero-karbin.webp"],
 	},
 };
 

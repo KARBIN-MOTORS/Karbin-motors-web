@@ -5,9 +5,13 @@ import { ChevronRightIcon } from "@/modules/shared/icons";
 import PublicLayout from "./(public)/layout";
 
 export const metadata: Metadata = {
-	title: "Página no encontrada | Karbin Motors",
+	title: "Página no encontrada",
 	description:
 		"La página que buscas no existe o fue movida. Vuelve al menú principal de Karbin Motors.",
+	robots: {
+		index: false,
+		follow: true,
+	},
 };
 
 export default function NotFound() {

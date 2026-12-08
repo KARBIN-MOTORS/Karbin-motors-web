@@ -13,13 +13,13 @@ export function HomeHero() {
             Karbin Motors
           </p>
           <h1 className="mt-5 max-w-2xl wrap-break-word font-display text-4xl font-black uppercase leading-[0.98] tracking-tight text-neutral-950 sm:text-6xl sm:leading-[0.92] lg:text-7xl">
-            Repuestos de calidad para{" "}
-            <span className="text-red-600">tu vehículo</span>
+				Repuestos para motocargueros{" "}
+            <span className="text-red-600">en Ate, Lima</span>
           </h1>
           <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-neutral-600">
-            Contamos con una amplia variedad de repuestos originales y
-            alternativos para todo tipo de vehículos. Calidad, garantía y el
-            mejor precio del mercado.
+			Repuestos eléctricos y mecánicos para motocargueros, mototaxis y
+			furgonetas en Lima. Consulta disponibilidad y cotiza por WhatsApp desde
+			Ate.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link

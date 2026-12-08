@@ -56,8 +56,9 @@ export default function CookiePolicyPage() {
           <code className="mx-1 rounded bg-neutral-100 px-1 py-0.5 text-xs font-semibold text-neutral-900">
             _ga_
           </code>
-          , de acuerdo con la configuración de la propiedad. Duración exacta:
-          [COMPLETAR: revisar y publicar la retención configurada en GA4].
+          . Las cookies <code>_ga</code> pueden durar hasta 2 años, según
+          Google. En Google Analytics 4 usamos la retención predeterminada de 2
+          meses para los datos a nivel de evento y de usuario.
           Google puede tratar datos fuera del Perú. Consulta su
           <a href="https://policies.google.com/privacy?hl=es">
             política de privacidad
@@ -78,9 +79,9 @@ export default function CookiePolicyPage() {
           Puedes volver a abrir el aviso con el enlace “Configurar cookies” del
           pie de página. Aceptar habilita la analítica; Rechazar o cambiar a
           rechazo revoca ese permiso. También puedes borrar los datos de este
-          sitio desde la configuración del navegador. Si necesitas ayuda,
-          contacta a Karbin Motors S.A.C. por el +51 900 438 494 o en
-          karbinmotors@gmail.com.
+          sitio desde la configuración del navegador. Para ayuda sobre tus
+          datos personales, escribe a karbinmotors@gmail.com; para consultas
+          comerciales, comunícate por WhatsApp al +51 900 438 494.
         </p>
         <p>
           Para el tratamiento de datos personales aplica la Ley N.º 29733 y el

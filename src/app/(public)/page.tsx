@@ -10,11 +10,11 @@ import { localBusinessSchema } from "@/modules/public/constants/data";
 import { SITE_NAME, SITE_URL } from "@/modules/shared/constants/site.const";
 
 export const metadata: Metadata = {
-	title: "Repuestos para Vehículos en Lima, Ate",
+	title: "Repuestos para Motocargueros en Ate, Lima",
 	description:
-		"Repuestos para vehículos en Lima. Karbin Motors ofrece luces LED, frenos, cargadores, tableros y accesorios con atención por WhatsApp desde Ate.",
+		"Repuestos eléctricos y mecánicos para motocargueros, mototaxis y furgonetas en Lima. Cotiza luces, frenos, motores y accesorios por WhatsApp desde Ate.",
 	keywords: [
-		"repuestos para vehículos Lima",
+		"repuestos para motocargueros en Ate Lima",
 		"repuestos Ate Lima",
 		"accesorios para vehículos Lima",
 		"Karbin Motors Ate",
@@ -23,13 +23,28 @@ export const metadata: Metadata = {
 		canonical: "/",
 	},
 	openGraph: {
-		title: "Repuestos para Vehículos en Lima, Ate | Karbin Motors",
+		title: "Repuestos para Motocargueros en Ate, Lima | Karbin Motors",
 		description:
-			"Stock de repuestos, accesorios y componentes para vehículos de trabajo. Consulta disponibilidad y compatibilidad desde Ate.",
+			"Repuestos eléctricos y mecánicos para motocargueros, mototaxis y furgonetas. Consulta disponibilidad desde Ate.",
 		url: SITE_URL,
 		siteName: SITE_NAME,
 		locale: "es_PE",
 		type: "website",
+		images: [
+			{
+				url: "/karbin/hero-karbin.webp",
+				width: 1536,
+				height: 1024,
+				alt: "Repuestos de Karbin Motors para vehículos de trabajo",
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "Repuestos para Motocargueros en Ate, Lima | Karbin Motors",
+		description:
+			"Repuestos eléctricos y mecánicos para motocargueros, mototaxis y furgonetas. Consulta disponibilidad desde Ate.",
+		images: ["/karbin/hero-karbin.webp"],
 	},
 };
 

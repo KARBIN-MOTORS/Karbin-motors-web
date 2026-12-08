@@ -44,12 +44,19 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/karbin/hero-karbin.webp",
-        width: 1200,
-        height: 630,
+        width: 1536,
+        height: 1024,
         alt: "Karbin Motors",
       },
     ],
   },
+	twitter: {
+		card: "summary_large_image",
+		title: "Karbin Motors S.A.C. | Repuestos para Motocargueros en Lima",
+		description:
+			"Repuestos para motocargueros, furgonetas y mototaxis en Ate, Lima.",
+		images: ["/karbin/hero-karbin.webp"],
+	},
 };
 
 export default function RootLayout({

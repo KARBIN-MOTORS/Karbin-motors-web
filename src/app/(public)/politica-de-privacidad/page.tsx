@@ -36,27 +36,23 @@ export default function PrivacyPolicyPage() {
           El responsable es KARBIN MOTORS S.A.C. (nombre comercial: Karbin
           Motors), RUC 20615669696, con dirección publicada en Cal. Londres Nro.
           122, Ate, Lima, Perú. Para consultas puedes comunicarte al +51 900 438
-          494 o escribir a karbinmotors@gmail.com. Confirma al final de esta
-          política si ese correo también debe recibir solicitudes de privacidad.
+          494 para consultas comerciales. Para ejercer derechos sobre tus datos
+          o solicitar su eliminación, escribe a karbinmotors@gmail.com.
         </p>
         <p>
-          Correo para derechos de datos: [COMPLETAR: confirmar
-          karbinmotors@gmail.com como canal oficial o indicar un correo
-          específico de privacidad]. Banco de datos personales: [COMPLETAR:
-          denominación y código de inscripción en el registro de la ANPD, si
-          corresponde].
+          KARBIN MOTORS S.A.C. trata los datos personales de acuerdo con las
+          obligaciones establecidas por la Ley N.º 29733 y su reglamento.
         </p>
       </section>
 
       <section>
         <h2>Datos que tratamos y cómo los recibimos</h2>
         <p>
-          Este sitio no cuenta con formularios web de contacto o compra. Si nos
-          escribes o llamas por WhatsApp, teléfono o correo, podemos tratar los
-          datos que decidas compartir, como nombre, número de contacto, correo,
-          modelo del vehículo, repuesto consultado, medidas y fotografías que
-          envíes para identificar una pieza. WhatsApp y el correo son servicios
-          de terceros y aplican sus propias políticas de privacidad.
+          El sitio web no recopila ni almacena datos personales, salvo los datos
+          de analítica de Google Analytics 4 si aceptas las cookies. Si nos
+          escribes por WhatsApp, usamos tu número y los mensajes que envíes
+          únicamente para atender tu consulta; esos datos pueden quedar en los
+          contactos y conversaciones del teléfono del negocio.
         </p>
         <p>
           Si aceptas analítica, Google Analytics 4 puede recoger información de
@@ -97,25 +93,23 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>Destinatarios y transferencias</h2>
         <p>
-          Para responderte usamos los canales por los que eliges contactarnos.
-          Si aceptas analítica, Google puede recibir datos técnicos y de uso
-          para prestar Google Analytics 4. Estos proveedores pueden tratar datos
-          fuera del Perú según sus servicios y condiciones. Consulta también las
-          políticas de privacidad de WhatsApp/Meta y Google.
+          No vendemos ni cedemos tus datos personales a terceros. WhatsApp/Meta
+          procesa los mensajes según sus propias políticas. Si aceptas analítica,
+          Google recibe datos de uso para prestar Google Analytics 4, de acuerdo
+          con sus propias políticas; estos servicios pueden tratar datos fuera
+          del Perú.
         </p>
       </section>
 
       <section>
         <h2>Conservación</h2>
         <p>
-          Conservaremos las consultas comerciales solo durante el tiempo
-          necesario para atenderlas y cumplir obligaciones aplicables. Plazo
-          específico: [COMPLETAR: definir plazo de conservación para consultas,
-          cotizaciones y archivos recibidos por WhatsApp o correo]. La elección
-          de cookies se guarda en el almacenamiento local del navegador hasta
-          que la cambies o elimines sus datos. Retención configurada en GA4:
-          [COMPLETAR: verificar el plazo establecido en la propiedad de
-          Analytics].
+          Los mensajes y datos de contacto de WhatsApp se conservan mientras
+          sean útiles para atenderte o hasta que solicites su eliminación
+          escribiendo a karbinmotors@gmail.com. La elección de cookies se guarda
+          en el almacenamiento local del navegador hasta que la cambies o
+          elimines sus datos. En Google Analytics 4 usamos la retención
+          predeterminada: 2 meses para los datos a nivel de evento y de usuario.
         </p>
       </section>
 

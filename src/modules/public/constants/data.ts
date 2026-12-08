@@ -1,3 +1,4 @@
+import { FACEBOOK_HREF } from "@/modules/shared/constants/networks.const.";
 import { SITE_URL } from "@/modules/shared/constants/site.const";
 
 export const localBusinessSchema = {
@@ -21,6 +22,6 @@ export const localBusinessSchema = {
 	priceRange: "$$",
 	sameAs: [
 		"https://www.instagram.com/karbinmotors/",
-		"https://www.facebook.com/people/Karbin-Motor/61574322585057/",
+		FACEBOOK_HREF,
 	],
 };
