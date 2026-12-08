@@ -3,12 +3,28 @@ import { isDefined } from "@/modules/shared/utils/isDefined.util";
 import client from "@/tina/__generated__/client";
 
 const DEFAULT_PAGE_SIZE = 12;
+const MAX_PAGE_SIZE = 50;
 
-function getNumberParam(value: string | null): number | undefined {
-  if (!value) return undefined;
+type ParsedLimitParam =
+  | { valid: true; value: number | undefined }
+  | { valid: false };
 
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+function parsePositivePageLimit(value: string | null): ParsedLimitParam {
+  if (value === null) {
+    return { valid: true, value: undefined };
+  }
+
+  const trimmed = value.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return { valid: false };
+  }
+
+  const parsed = Number(trimmed);
+  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > MAX_PAGE_SIZE) {
+    return { valid: false };
+  }
+
+  return { valid: true, value: parsed };
 }
 
 function getPageWindow<T>(
@@ -67,8 +83,18 @@ export async function GET(request: Request) {
   const categorySlug = searchParams.get("categorySlug");
   const badge = searchParams.get("badge");
   const search = searchParams.get("search")?.trim();
-  const first = getNumberParam(searchParams.get("first"));
-  const last = getNumberParam(searchParams.get("last"));
+  const firstParam = parsePositivePageLimit(searchParams.get("first"));
+  const lastParam = parsePositivePageLimit(searchParams.get("last"));
+
+  if (!firstParam.valid || !lastParam.valid) {
+    return Response.json(
+      { error: "Parámetros de paginación inválidos." },
+      { status: 400 },
+    );
+  }
+
+  const first = firstParam.value;
+  const last = lastParam.value;
   const after = searchParams.get("after") ?? undefined;
   const before = searchParams.get("before") ?? undefined;
   const normalizedSearch = search ? normalizeSearchValue(search) : "";
