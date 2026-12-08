@@ -30,17 +30,22 @@ function variantClass(variant: ButtonVariant, active: boolean): string {
 export function Button({
 	variant = "outline",
 	size = "default",
-	active = false,
+	active,
 	className = "",
 	children,
 	...props
 }: ButtonProps) {
-	const classes = [BASE, SIZE[size], variantClass(variant, active), className]
+	const classes = [BASE, SIZE[size], variantClass(variant, Boolean(active)), className]
 		.filter(Boolean)
 		.join(" ");
 
 	return (
-		<button type="button" className={classes} {...props}>
+		<button
+			type="button"
+			aria-pressed={active !== undefined ? active : undefined}
+			className={classes}
+			{...props}
+		>
 			{children}
 		</button>
 	);

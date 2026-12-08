@@ -2,8 +2,11 @@
   "name": "karbin-motors-web",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev\"",
+    "dev": "cross-env TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev\"",
     "build": "tinacms build && next build",
     "start": "next start",
     "lint": "biome check",
@@ -12,18 +15,19 @@
   "dependencies": {
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-query-devtools": "^5.101.0",
-    "next": "16.2.6",
+    "next": "16.5.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "tinacms": "^3.9.1"
+    "tinacms": "^3.15.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
     "@tailwindcss/postcss": "^4",
-    "@tinacms/cli": "^2.4.4",
+    "@tinacms/cli": "^4.0.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
