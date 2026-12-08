@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WHATSAPP_HREF } from "@/modules/shared/constants/networks.const.";
 import { contactInfo } from "../constants/about";
 
@@ -24,7 +25,18 @@ export function AboutContact() {
               <p className="text-[0.68rem] font-black uppercase tracking-widest text-red-500">
                 {label}
               </p>
-              <p className="mt-2 text-sm font-black text-white">{value}</p>
+              <p className="mt-2 text-sm font-black text-white">
+                {label === "Garantía" ? (
+                  <Link
+                    href="/politicas-de-garantia"
+                    className="focus-visible:underline"
+                  >
+                    {value}
+                  </Link>
+                ) : (
+                  value
+                )}
+              </p>
             </div>
           ))}
         </div>

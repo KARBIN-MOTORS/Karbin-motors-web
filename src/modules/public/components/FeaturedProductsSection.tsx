@@ -2,10 +2,10 @@
 
 import ProductListSkeleton from "@/modules/products/components/ProductListSkeleton";
 import { useGetAllProducts } from "@/modules/products/hooks/useGetAllProducts";
-import { formatPrice } from "@/modules/products/utils/formatPrice.util";
 import { getCategoryName } from "@/modules/products/utils/getCategoryName.util";
 import { ProductCard } from "@/modules/shared/components/ProductCard";
 import { SectionTitle } from "@/modules/shared/components/SectionTitle";
+import { FEATURED_PRODUCTS_IMAGE_SIZES } from "@/modules/shared/constants/imageSizes.const";
 
 export function FeaturedProductsSection() {
   const { isFetchingProductsList, productsList } = useGetAllProducts({
@@ -21,15 +21,16 @@ export function FeaturedProductsSection() {
         actionHref="/productos"
       />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {productsList.map((product, index) => (
+        {productsList.map((product) => (
           <ProductCard
             key={product.id}
             name={product.title}
+            slug={product.slug}
             category={getCategoryName(product.category)}
             imageSrc={product.image}
             badge={product.badge}
             brand={product.brand}
-            priority={index < 3}
+            sizes={FEATURED_PRODUCTS_IMAGE_SIZES}
           />
         ))}
         {isFetchingProductsList && productsList.length === 0 ? (

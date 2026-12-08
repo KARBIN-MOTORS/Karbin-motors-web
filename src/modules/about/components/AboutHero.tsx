@@ -12,7 +12,7 @@ export function AboutHero() {
 						Karbin Motors S.A.C.
 					</p>
 					<h1 className="mt-5 max-w-3xl font-display text-5xl font-black uppercase leading-[0.92] tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
-						Confianza y calidad para cada repuesto
+						Tienda de repuestos en Ate, Lima
 					</h1>
 					<p className="mt-6 max-w-2xl text-base font-semibold leading-7 text-neutral-600">
 						Nacimos como un proyecto familiar con una meta clara: crear una
@@ -44,11 +44,11 @@ export function AboutHero() {
 						alt="Repuestos automotrices Karbin Motors"
 						fill
 						sizes="(min-width: 1024px) 42vw, 90vw"
-						className="object-cover opacity-55"
+						className="object-cover opacity-40"
 					/>
-					<div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
+					<div className="absolute inset-0 bg-linear-to-t from-black via-black/75 to-black/30" />
 					<div className="relative z-10 flex min-h-90 flex-col justify-end p-7">
-						<p className="font-display text-5xl font-black text-red-600">
+						<p className="font-display text-5xl font-black text-red-500">
 							2025
 						</p>
 						<p className="mt-2 text-sm font-black uppercase tracking-widest">

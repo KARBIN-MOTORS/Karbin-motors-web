@@ -1,83 +1,75 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { Button } from "@/modules/shared/components/Button/Button";
 import { ProductCard } from "@/modules/shared/components/ProductCard";
+import { PRODUCT_GALLERY_IMAGE_SIZES } from "@/modules/shared/constants/imageSizes.const";
 import type { Category } from "@/modules/shared/entities/category.entity";
 import { SearchIcon } from "@/modules/shared/icons/SearchIcon";
-import { useGetAllProducts } from "../hooks/useGetAllProducts";
-import { formatPrice } from "../utils/formatPrice.util";
+import { useProductGallery } from "../hooks/useProductGallery";
+import type { GetProductsResponse } from "../interfaces/products.interface";
 import { getCategoryName } from "../utils/getCategoryName.util";
 import ProductListSkeleton from "./ProductListSkeleton";
-
-const ITEMS_PER_PAGE = 12;
 
 type ProductGalleryProps = {
   categories: Category[];
   initialCategory?: string;
+  initialData?: GetProductsResponse;
 };
 
 export function ProductGallery({
   categories: tinaCategories,
   initialCategory = "all",
+  initialData,
 }: ProductGalleryProps) {
-  const [inputValue, setInputValue] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
-
-  const categories = useMemo(
-    () => [{ name: "Todos", slug: "all" }, ...tinaCategories],
-    [tinaCategories],
-  );
-
   const {
+    searchInputId,
+    inputValue,
+    setInputValue,
+    activeCategory,
+    categories,
     productsList,
     pageInfo,
     totalCount,
     isFetchingProductsList,
-    resetPage,
+    statusMessage,
+    handleSearchSubmit,
+    handleCategoryChange,
     nextPage,
     previousPage,
-  } = useGetAllProducts({
-    first: ITEMS_PER_PAGE,
-    categorySlug: activeCategory,
-    search: searchQuery,
+  } = useProductGallery({
+    categories: tinaCategories,
+    initialCategory,
+    initialData,
   });
-
-  const handleSearch = () => {
-    resetPage();
-    setSearchQuery(inputValue.trim());
-  };
-
-  const handleCategoryChange = (categorySlug?: string) => {
-    resetPage();
-    setActiveCategory(categorySlug ?? "all");
-  };
 
   return (
     <>
-      <div className="mb-10 flex flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-center md:justify-between w-full">
-        <form
-          className="flex w-full items-center gap-2 md:w-auto"
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSearch();
-          }}
-        >
-          <input
-            type="text"
-            placeholder="BUSCAR REPUESTO..."
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            className="w-full rounded border border-neutral-200 bg-white px-4 py-3 font-display text-sm font-bold uppercase tracking-widest text-neutral-950 placeholder:text-neutral-400 transition-all focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600 md:w-80"
-          />
-          <Button variant="solid" type="submit" className="inline-flex gap-2">
-            <SearchIcon className="h-4 w-4" />
-            Buscar
-          </Button>
-        </form>
+      <div className="mb-10 flex w-full flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-center md:justify-between">
+        <search aria-label="Buscar repuestos" className="w-full md:w-auto">
+          <form
+            className="flex w-full items-center gap-2 md:w-auto"
+            onSubmit={handleSearchSubmit}
+          >
+            <label htmlFor={searchInputId} className="sr-only">
+              Buscar repuesto
+            </label>
+            <input
+              id={searchInputId}
+              type="search"
+              placeholder="BUSCAR REPUESTO..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              className="w-full rounded border border-neutral-200 bg-white px-4 py-3 font-display text-sm font-bold uppercase tracking-widest text-neutral-950 placeholder:text-neutral-600 transition-all focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600 md:w-80"
+            />
+            <Button variant="solid" type="submit" className="inline-flex gap-2">
+              <SearchIcon className="h-4 w-4" />
+              Buscar
+            </Button>
+          </form>
+        </search>
 
-        <div className="flex flex-wrap gap-2">
+        <fieldset className="flex flex-wrap gap-2 border-0 p-0">
+          <legend className="sr-only">Filtrar por categoría</legend>
           {categories.map((category) => (
             <Button
               key={category.slug ?? category.name}
@@ -88,38 +80,51 @@ export function ProductGallery({
               {category.name}
             </Button>
           ))}
-        </div>
+        </fieldset>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full">
-        {productsList.length > 0 ? (
-          productsList.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              name={product.title}
-              category={getCategoryName(product.category)}
-              imageSrc={product.image}
-              badge={product.badge}
-              brand={product.brand}
-              priority={index < 4}
-            />
-          ))
-        ) : isFetchingProductsList ? (
-          <ProductListSkeleton count={3} className="col-span-full" />
-        ) : (
-          <div className="col-span-full py-20 text-center">
-            <p className="font-display text-xl font-bold uppercase tracking-widest text-neutral-500">
-              No se encontraron resultados
-            </p>
-          </div>
-        )}
-      </div>
+      <output aria-live="polite" aria-atomic="true" className="sr-only">
+        {statusMessage}
+      </output>
+
+      {productsList.length > 0 ? (
+        <ul
+          aria-busy={isFetchingProductsList}
+          aria-label="Resultados de repuestos"
+          className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+        >
+          {productsList.map((product, index) => (
+            <li key={product.id}>
+              <ProductCard
+                name={product.title}
+                slug={product.slug}
+                category={getCategoryName(product.category)}
+                imageSrc={product.image}
+                badge={product.badge}
+                brand={product.brand}
+                sizes={PRODUCT_GALLERY_IMAGE_SIZES}
+                preload={index === 0}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : isFetchingProductsList ? (
+        <div aria-busy="true">
+          <ProductListSkeleton count={3} className="w-full" />
+        </div>
+      ) : (
+        <div aria-busy="false" className="w-full py-20 text-center">
+          <p className="font-display text-xl font-bold uppercase tracking-widest text-neutral-600">
+            No se encontraron resultados
+          </p>
+        </div>
+      )}
 
       {(pageInfo?.hasPreviousPage ||
         pageInfo?.hasNextPage ||
         totalCount > 0) && (
         <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-neutral-200 pt-8 sm:flex-row">
-          <p className="font-display text-xs font-bold uppercase tracking-widest text-neutral-500">
+          <p className="font-display text-xs font-bold uppercase tracking-widest text-neutral-600">
             Mostrando {productsList.length} de {totalCount} repuestos
           </p>
 
