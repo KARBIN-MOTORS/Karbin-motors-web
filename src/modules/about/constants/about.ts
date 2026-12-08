@@ -29,8 +29,8 @@ export const businessActivities = [
 
 export const contactInfo = [
   ["Teléfono", "+51 900 438 494"],
-  ["Horario presencial", "8:00 a.m. - 6:00 p.m."],
-  ["Atención virtual", "24/7"],
+  ["Horario presencial", "Lunes a sábado, 8:00 a.m. - 6:00 p.m."],
+  ["Atención virtual", "WhatsApp con asistentes, 24 horas"],
   ["Garantía", "3 meses"],
   ["Modalidad", "Online y presencial"],
   ["Dirección", "Cal. Londres Nro. 122, Ate"],

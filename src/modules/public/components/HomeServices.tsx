@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionTitle } from "@/modules/shared/components/SectionTitle";
 import { WHATSAPP_HREF } from "@/modules/shared/constants/networks.const.";
 import { serviceCards, stats } from "../constants/home";
@@ -8,7 +9,7 @@ export function HomeServices() {
       <div className="mx-auto max-w-370 px-5 lg:px-12">
         <SectionTitle title="Nuestros servicios" />
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {serviceCards.map(({ Icon, title, text }) => (
+          {serviceCards.map(({ Icon, title, text, href }) => (
             <div
               key={title}
               className="rounded-md bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
@@ -17,7 +18,13 @@ export function HomeServices() {
                 <Icon className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-sm font-black text-neutral-950">
-                {title}
+                {href ? (
+                  <Link href={href} className="focus-visible:underline">
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
               </h3>
               <p className="mt-2 text-xs font-semibold leading-5 text-neutral-500">
                 {text}
