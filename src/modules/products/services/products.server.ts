@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cache } from "react";
+import type { Product } from "@/modules/shared/entities/products.entity";
 import { isDefined } from "@/modules/shared/utils/isDefined.util";
 import client from "@/tina/__generated__/client";
 import { productAdapterToResponse } from "../adapters/products.adapter";
@@ -11,6 +13,64 @@ import type {
   GetProductsRequest,
   GetProductsResponse,
 } from "../interfaces/products.interface";
+import { getCategoryName } from "../utils/getCategoryName.util";
+import { productSlug } from "../utils/normalize.util";
+
+/** Reads Tina directly so edits are visible on the next request. */
+export async function getAllProducts(): Promise<Product[]> {
+  const response = await client.queries.productConnection();
+
+  return (response.data.productConnection.edges ?? [])
+    .filter(isDefined)
+    .map((edge) => edge.node)
+    .filter(isDefined)
+    .map(productAdapterToResponse);
+}
+
+export async function getProductBySlug(
+  slug: string,
+): Promise<Product | undefined> {
+  const normalizedSlug = productSlug(slug);
+  const products = await getAllProducts();
+  return products.find(
+    (product) => productSlug(product.slug) === normalizedSlug,
+  );
+}
+
+export type ProductPageData = {
+  product: Product;
+  relatedProducts: Product[];
+};
+
+export const getProductPageData = cache(
+  async (slug: string): Promise<ProductPageData | undefined> => {
+    const products = await getAllProducts();
+    const normalizedSlug = productSlug(slug);
+    const product = products.find(
+      (item) => productSlug(item.slug) === normalizedSlug,
+    );
+    if (!product) return undefined;
+
+    const categorySlug =
+      typeof product.category === "string" ? undefined : product.category.slug;
+    const relatedProducts = products
+      .filter((item) => item.id !== product.id)
+      .filter((item) => {
+        if (categorySlug) {
+          return (
+            typeof item.category !== "string" &&
+            item.category.slug === categorySlug
+          );
+        }
+        return (
+          getCategoryName(item.category) === getCategoryName(product.category)
+        );
+      })
+      .slice(0, 4);
+
+    return { product, relatedProducts };
+  },
+);
 
 export type ParsedLimitParam =
   | { valid: true; value: number | undefined }

@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
+import { getAllProducts } from "@/modules/products/services/products.server";
+import { productSlug } from "@/modules/products/utils/normalize.util";
 import { SITE_URL } from "@/modules/shared/constants/site.const";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getAllProducts();
   return [
     {
       url: SITE_URL,
@@ -43,5 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...products.map((product) => ({
+      url: `${SITE_URL}/productos/${productSlug(product.slug)}`,
+      priority: 0.8,
+    })),
   ];
 }
