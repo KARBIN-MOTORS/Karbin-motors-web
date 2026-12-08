@@ -15,7 +15,10 @@ export default function ProductosLoading() {
 				</div>
 			</section>
 
-			<section className="px-5 py-12 lg:px-12">
+			<section aria-busy="true" className="px-5 py-12 lg:px-12">
+				<output aria-live="polite" className="sr-only">
+					Cargando catálogo de repuestos...
+				</output>
 				<div className="mx-auto w-full max-w-370">
 					<div className="mb-10 flex flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-center md:justify-between">
 						<div className="flex w-full items-center gap-2 md:w-auto">

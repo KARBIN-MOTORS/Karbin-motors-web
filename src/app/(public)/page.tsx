@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
 	return (
-		<main id="inicio" className="min-w-0 flex-1">
+		<div id="inicio">
 			<script
 				type="application/ld+json"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD is static structured data for SEO.
@@ -51,6 +51,6 @@ export default function Home() {
 			<HomeAboutPreview />
 			<HomeServices />
 			<HomeAboutCta />
-		</main>
+		</div>
 	);
 }

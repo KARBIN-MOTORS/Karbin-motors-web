@@ -12,45 +12,47 @@ export function Footer() {
             Repuestos de calidad para tu vehículo. Calidad, garantía y el mejor
             precio del mercado.
           </p>
-          <div className="mt-5 flex items-center gap-3">
+          <ul className="mt-5 flex items-center gap-3">
             {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="grid h-9 w-9 place-items-center rounded border border-white/10 text-neutral-300 transition hover:border-red-500 hover:text-red-500"
-                aria-label={`${label} de Karbin Motors`}
-              >
-                <Icon className="h-4 w-4" />
-              </a>
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="grid h-9 w-9 place-items-center rounded border border-white/10 text-neutral-300 transition hover:border-red-500 hover:text-red-500"
+                  aria-label={`${label} de Karbin Motors`}
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
         {FOOTER_COLUMNS.map(({ title, items }) => (
           <div key={title}>
             <h3 className="text-xs font-black uppercase tracking-widest">
               {title}
             </h3>
-            <div className="mt-4 grid gap-2 text-xs font-semibold text-neutral-400">
-              {items.map(({ label, href, external }) =>
-                href.startsWith("/") ? (
-                  <Link key={label} href={href} className="hover:text-red-500">
-                    {label}
-                  </Link>
-                ) : (
-                  <a
-                    key={label}
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer" : undefined}
-                    className="hover:text-red-500"
-                  >
-                    {label}
-                  </a>
-                ),
-              )}
-            </div>
+            <ul className="mt-4 grid gap-2 text-xs font-semibold text-neutral-400">
+              {items.map(({ label, href, external }) => (
+                <li key={label}>
+                  {href.startsWith("/") ? (
+                    <Link href={href} className="hover:text-red-500">
+                      {label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noreferrer" : undefined}
+                      className="hover:text-red-500"
+                    >
+                      {label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>

@@ -5,6 +5,7 @@
 import Head from 'next/head'
 import { useTina } from 'tinacms/dist/react'
 import { TinaMarkdown } from 'tinacms/dist/rich-text'
+import { SITE_NAME } from '@/modules/shared/constants/site.const'
 import client from '../../../../tina/__generated__/client'
 
 const BlogPage = (props) => {
@@ -13,10 +14,14 @@ const BlogPage = (props) => {
     variables: props.variables,
     data: props.data,
   })
+  const postTitle = data?.post?.title?.trim()
+  const pageTitle = postTitle ? `${postTitle} | ${SITE_NAME}` : SITE_NAME
 
   return (
     <>
       <Head>
+        <title>{pageTitle}</title>
+        <style>{`.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link:focus{position:fixed;top:1rem;left:1rem;z-index:50;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;padding:.75rem 1rem;border-radius:.25rem;background-color:#0a0a0a;color:#fff;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;outline:2px solid #dc2626;outline-offset:2px}`}</style>
         {/* Tailwind CDN */}
         <link
           rel='stylesheet'
@@ -26,7 +31,10 @@ const BlogPage = (props) => {
           referrerPolicy='no-referrer'
         />
       </Head>
-      <div>
+      <a href='#main-content' className='skip-link'>
+        Saltar al contenido principal
+      </a>
+      <main id='main-content' tabIndex={-1}>
         <div
           style={{
             textAlign: 'center',
@@ -41,14 +49,14 @@ const BlogPage = (props) => {
           Lost and looking for a place to start?
           <a
             href='https://tina.io/docs/r/beginner-series'
-            className='text-blue-500 underline'
+            className='text-blue-700 underline'
           >
             {' '}
             Check out this guide
           </a>{' '}
           to see how add TinaCMS to an existing Next.js site.
         </div>
-      </div>
+      </main>
     </>
   )
 }
@@ -111,6 +119,7 @@ const ContentSection = ({ content }) => {
           aria-hidden='true'
         >
           <svg
+            aria-hidden='true'
             className='absolute top-12 left-full transform translate-x-32'
             width={404}
             height={384}
@@ -143,6 +152,7 @@ const ContentSection = ({ content }) => {
             />
           </svg>
           <svg
+            aria-hidden='true'
             className='absolute top-1/2 right-full transform -translate-y-1/2 -translate-x-32'
             width={404}
             height={384}
@@ -175,6 +185,7 @@ const ContentSection = ({ content }) => {
             />
           </svg>
           <svg
+            aria-hidden='true'
             className='absolute bottom-12 left-full transform translate-x-32'
             width={404}
             height={384}

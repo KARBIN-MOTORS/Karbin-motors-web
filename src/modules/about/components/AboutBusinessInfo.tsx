@@ -11,19 +11,22 @@ export function AboutBusinessInfo() {
         <h2 className="mt-3 font-display text-3xl font-black uppercase leading-none">
           Repuestos, accesorios y soluciones para vehículos
         </h2>
-        <div className="mt-7 grid gap-3">
+        <ul className="mt-7 grid gap-3">
           {businessActivities.map((item) => (
-            <p
+            <li
               key={item}
               className="flex items-center gap-3 text-sm font-black"
             >
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-red-600 text-white">
+              <span
+                aria-hidden="true"
+                className="grid h-5 w-5 place-items-center rounded-full bg-red-600 text-white"
+              >
                 <CheckIcon className="h-3 w-3" />
               </span>
               {item}
-            </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className="rounded-md border border-neutral-200 bg-white p-7 shadow-[0_12px_34px_rgba(0,0,0,0.07)]">
@@ -33,18 +36,18 @@ export function AboutBusinessInfo() {
         <h2 className="mt-3 font-display text-3xl font-black uppercase text-neutral-950">
           Información legal
         </h2>
-        <div className="mt-6 grid gap-px overflow-hidden rounded border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
+        <dl className="mt-6 grid gap-px overflow-hidden rounded border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
           {legalInfo.map(([label, value]) => (
             <div key={label} className="bg-white p-4">
-              <p className="text-[0.68rem] font-black uppercase tracking-widest text-neutral-400">
+              <dt className="text-[0.68rem] font-black uppercase tracking-widest text-neutral-600">
                 {label}
-              </p>
-              <p className="mt-1 text-sm font-black text-neutral-950">
+              </dt>
+              <dd className="mt-1 text-sm font-black text-neutral-950">
                 {value}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

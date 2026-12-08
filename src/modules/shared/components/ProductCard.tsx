@@ -43,7 +43,7 @@ export function ProductCard({
       ) : null}
 
       {category ? (
-        <span className="absolute right-4 top-4 z-10 rounded-full bg-neutral-100 px-3 py-1 text-[0.65rem] font-black uppercase text-neutral-500">
+        <span className="absolute right-4 top-4 z-10 rounded-full bg-neutral-100 px-3 py-1 text-[0.65rem] font-black uppercase text-neutral-600">
           {category}
         </span>
       ) : null}
